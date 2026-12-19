@@ -393,7 +393,7 @@ eq_models_internal <- function(
   make_cluster_args = list(),
   progress = interactive(),
   tolerance = c(chisq = 1e-5),
-  implied_tolerance = 1e-5,
+  implied_tolerance = 1e-4,
   eq_mode = c("fit_measures", "implied"),
   env_for_update = parent.frame(),
   eq_df_models_args = list(),
@@ -833,7 +833,7 @@ eq_models_internal <- function(
             implied_tolerance
           ) {
           i0 <- unlist(implied_i, recursive = FALSE)
-          i1 <- unlist(implied_i, recursive = FALSE)
+          i1 <- unlist(sem_out_implied, recursive = FALSE)
           i01_equal <- TRUE
           for (j in seq_along(i0)) {
             i0j <- unclass(i0[[j]])
