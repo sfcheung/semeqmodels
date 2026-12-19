@@ -41,9 +41,26 @@ eq_out_1b <- eq_models(
           progress = !is_testing(),
           passes = 2
         )
+set.seed(1)
+# Known to be "too different" due to the smaller tolerance
+eq_out_1c <- eq_models(
+          original_model = fit1,
+          se = "none",
+          eq_mode = "implied",
+          parallel = FALSE,
+          progress = !is_testing(),
+          passes = 2,
+          implied_tolerance = 1e-6
+        )
 expect_setequal(
   names(eq_out_1),
   names(eq_out_1b)
+)
+expect_false(
+  setequal(
+    names(eq_out_1),
+    names(eq_out_1c)
+  )
 )
 
 })
