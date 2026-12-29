@@ -704,7 +704,7 @@ partable_fixedx <- function(
                   drop.list.single.group = FALSE
                 )[[1]]
     tmp <- switch(
-      fit0@Options$representation,
+      lavaan::lavInspect(fit0, "options")$representation,
       LISREL = tmp0$psi,
       RAM = tmp0$S
     )
